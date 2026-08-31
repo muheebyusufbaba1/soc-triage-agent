@@ -1,0 +1,9 @@
+{
+  "call_index": 5,
+  "tag": "baseline_ALERT-005",
+  "mode": "real",
+  "model": "openai/gpt-oss-20b",
+  "prompt": "BASELINE_TASK\nYou are a security analyst. Triage the following alert and decide if it is a\ntrue_positive (real threat), false_positive (benign), or needs_investigation.\n\nAlert:\n{\n  \"id\": \"ALERT-005\",\n  \"timestamp\": \"2026-08-20T07:33:41Z\",\n  \"source\": \"IDS\",\n  \"signature\": \"ET POLICY Outdated TLS Version Detected\",\n  \"src_ip\": \"10.10.5.9\",\n  \"dest_ip\": \"203.0.113.90\",\n  \"dest_asset\": \"asset-legacy-printer-svc\",\n  \"raw_log\": \"TLS handshake using TLSv1.0 to external vendor endpoint\",\n  \"ground_truth\": \"false_positive\",\n  \"ground_truth_reason\": \"Legacy printer service known to use outdated TLS to a whitelisted vendor; policy violation, not an active threat.\"\n}\n\nRespond ONLY with a JSON object: {\"verdict\": \"...\", \"severity\": \"low|medium|high|critical\", \"evidence\": \"...\", \"reasoning\": \"...\"}\n",
+  "response": "{\"verdict\":\"false_positive\",\"severity\":\"low\",\"evidence\":\"TLS handshake using TLSv1.0 from 10.10.5.9 to 203.0.113.90 (external vendor endpoint) detected by IDS.\",\"reasoning\":\"The destination asset is a legacy printer service that is known to use TLSv1.0 for communication with a whitelisted vendor. This is a documented policy violation but does not indicate malicious intent or compromise. No indicators of compromise or suspicious payloads were observed. Therefore the alert is a benign, known behavior and should be classified as a false positive.\"}",
+  "timestamp": 1788201426.3071477
+}

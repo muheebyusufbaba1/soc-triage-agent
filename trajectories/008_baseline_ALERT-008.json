@@ -1,0 +1,9 @@
+{
+  "call_index": 8,
+  "tag": "baseline_ALERT-008",
+  "mode": "real",
+  "model": "openai/gpt-oss-20b",
+  "prompt": "BASELINE_TASK\nYou are a security analyst. Triage the following alert and decide if it is a\ntrue_positive (real threat), false_positive (benign), or needs_investigation.\n\nAlert:\n{\n  \"id\": \"ALERT-008\",\n  \"timestamp\": \"2026-08-20T10:44:12Z\",\n  \"source\": \"IDS\",\n  \"signature\": \"ET INFO Suspicious User-Agent Curl\",\n  \"src_ip\": \"10.10.7.3\",\n  \"dest_ip\": \"10.10.7.200\",\n  \"dest_asset\": \"asset-internal-api-gw\",\n  \"raw_log\": \"User-Agent: curl/8.4.0 hitting internal health-check endpoint every 30s\",\n  \"ground_truth\": \"false_positive\",\n  \"ground_truth_reason\": \"Internal monitoring service uses curl for scheduled health checks; documented in asset inventory as expected behavior.\"\n}\n\nRespond ONLY with a JSON object: {\"verdict\": \"...\", \"severity\": \"low|medium|high|critical\", \"evidence\": \"...\", \"reasoning\": \"...\"}\n",
+  "response": "{\"verdict\":\"false_positive\",\"severity\":\"low\",\"evidence\":\"Source IP 10.10.7.3 is an internal monitoring host; User-Agent curl/8.4.0 is documented in asset inventory as the health\u2011check service; the request pattern (every 30s to a health\u2011check endpoint) matches normal operation.\",\"reasoning\":\"The alert is triggered by a known internal monitoring process that intentionally uses curl to poll the health\u2011check endpoint. No anomalous payload, no suspicious destination, and the behavior is documented as expected. Therefore the alert is a false positive.\"}",
+  "timestamp": 1788201438.2512362
+}

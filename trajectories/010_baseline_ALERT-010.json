@@ -1,0 +1,9 @@
+{
+  "call_index": 10,
+  "tag": "baseline_ALERT-010",
+  "mode": "real",
+  "model": "openai/gpt-oss-20b",
+  "prompt": "BASELINE_TASK\nYou are a security analyst. Triage the following alert and decide if it is a\ntrue_positive (real threat), false_positive (benign), or needs_investigation.\n\nAlert:\n{\n  \"id\": \"ALERT-010\",\n  \"timestamp\": \"2026-08-20T12:20:59Z\",\n  \"source\": \"EDR\",\n  \"signature\": \"Unusual Process: Ambiguous Admin Tool Usage\",\n  \"src_ip\": \"10.10.3.9\",\n  \"dest_ip\": \"10.10.3.9\",\n  \"dest_asset\": \"asset-it-admin-ws-05\",\n  \"raw_log\": \"psexec.exe used by user 'mrivera' to remotely execute ipconfig on asset-web-01, ticket ref: CHG-4471 present\",\n  \"ground_truth\": \"false_positive\",\n  \"ground_truth_reason\": \"Hard/ambiguous case: PsExec is a legitimate dual-use admin tool. A linked, valid change ticket (CHG-4471) confirms authorized use, but a naive agent without tool-lookup context could easily flag this as malicious lateral movement.\"\n}\n\nRespond ONLY with a JSON object: {\"verdict\": \"...\", \"severity\": \"low|medium|high|critical\", \"evidence\": \"...\", \"reasoning\": \"...\"}\n",
+  "response": "{\"verdict\":\"false_positive\",\"severity\":\"low\",\"evidence\":\"psexec.exe was executed by user 'mrivera' to run a benign command (ipconfig) on asset-web-01, and a valid change ticket (CHG-4471) is linked to the activity. PsExec is a legitimate dual\u2011use administrative tool, and the presence of an approved ticket confirms authorized use.\",\"reasoning\":\"The alert was triggered by a known legitimate admin tool (PsExec) used for a routine network command (ipconfig). The activity is fully documented with a change ticket, indicating it was authorized and part of normal operations. No indicators of compromise, lateral movement, or malicious payloads are present. Therefore, the alert is a false positive and warrants no further investigation.\"}",
+  "timestamp": 1788201445.6057696
+}

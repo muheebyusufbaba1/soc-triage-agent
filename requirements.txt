@@ -1,0 +1,5 @@
+# Only needed if using --backend anthropic (real mode)
+anthropic>=0.40.0
+
+# requests is used for --backend groq (free tier); usually already installed
+requests>=2.31.0

@@ -1,0 +1,14 @@
+[
+  {
+    "date": "2026-08-19",
+    "user": "jsmith",
+    "summary": "Anomalous login pattern flagged from external IP but auto-closed as travel; user later confirmed they were not traveling.",
+    "tags": ["jsmith", "login-anomaly", "unresolved"]
+  },
+  {
+    "date": "2026-08-10",
+    "user": "svc_backup",
+    "summary": "Service account svc_backup was previously flagged for unusual interactive logon behavior (service accounts should not log in interactively).",
+    "tags": ["svc_backup", "service-account-misuse"]
+  }
+]

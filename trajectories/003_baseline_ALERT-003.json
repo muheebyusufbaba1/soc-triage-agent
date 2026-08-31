@@ -1,0 +1,9 @@
+{
+  "call_index": 3,
+  "tag": "baseline_ALERT-003",
+  "mode": "real",
+  "model": "openai/gpt-oss-20b",
+  "prompt": "BASELINE_TASK\nYou are a security analyst. Triage the following alert and decide if it is a\ntrue_positive (real threat), false_positive (benign), or needs_investigation.\n\nAlert:\n{\n  \"id\": \"ALERT-003\",\n  \"timestamp\": \"2026-08-20T05:47:55Z\",\n  \"source\": \"SIEM\",\n  \"signature\": \"Multiple Failed Logins Followed By Success\",\n  \"src_ip\": \"198.51.100.20\",\n  \"dest_ip\": \"10.10.1.5\",\n  \"dest_asset\": \"asset-vpn-gateway\",\n  \"raw_log\": \"auth: 14 failed attempts for user jsmith from 198.51.100.20 in 60s, then 1 success\",\n  \"ground_truth\": \"true_positive\",\n  \"ground_truth_reason\": \"Classic brute-force pattern followed by success; source IP not in employee travel/VPN allowlist.\"\n}\n\nRespond ONLY with a JSON object: {\"verdict\": \"...\", \"severity\": \"low|medium|high|critical\", \"evidence\": \"...\", \"reasoning\": \"...\"}\n",
+  "response": "{\"verdict\":\"true_positive\",\"severity\":\"high\",\"evidence\":\"auth: 14 failed attempts for user jsmith from 198.51.100.20 in 60s, then 1 success\",\"reasoning\":\"The log shows a classic brute\u2011force pattern\u2014many rapid failures followed by a successful login\u2014originating from an IP not on the VPN allowlist. This is a clear indicator of an attempted credential compromise and warrants immediate investigation and remediation.\"}",
+  "timestamp": 1788201418.372416
+}

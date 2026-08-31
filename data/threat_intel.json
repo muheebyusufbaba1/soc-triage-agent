@@ -1,0 +1,19 @@
+{
+  "known_bad_ips": [
+    {"ip": "198.51.100.77", "tags": ["known-exfil-drop", "flagged-2026-08-18"]},
+    {"ip": "198.51.100.201", "tags": ["malware-hosting", "flagged-2026-08-19"]},
+    {"ip": "198.51.100.20", "tags": ["brute-force-source", "flagged-2026-08-15"]}
+  ],
+  "known_good_ips": [
+    {"ip": "203.0.113.55", "tags": ["internal-authorized-scanner"]},
+    {"ip": "203.0.113.90", "tags": ["approved-vendor-endpoint", "exception-EX-119"]},
+    {"ip": "10.10.7.3", "tags": ["internal-monitoring-service"]}
+  ],
+  "known_bad_domains_or_patterns": [
+    {"pattern": "certutil -urlcache -split -f", "tags": ["living-off-the-land", "payload-download"]},
+    {"pattern": "powershell -enc", "tags": ["obfuscated-execution"]}
+  ],
+  "change_tickets": [
+    {"ref": "CHG-4471", "description": "Approved use of PsExec by mrivera for routine diagnostics on asset-web-01", "status": "approved"}
+  ]
+}

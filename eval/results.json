@@ -1,0 +1,135 @@
+{
+  "mode": "real (groq)",
+  "baseline_metrics": {
+    "accuracy": 1.0,
+    "false_negative_rate": 0.0,
+    "false_positive_rate": 0.0,
+    "n_cases": 10
+  },
+  "agent_metrics": {
+    "accuracy": 1.0,
+    "false_negative_rate": 0.0,
+    "false_positive_rate": 0.0,
+    "n_cases": 10
+  },
+  "agent_verification_pass_rate": 0.7,
+  "agent_human_approval_flagged_count": 6,
+  "per_case": [
+    {
+      "alert_id": "ALERT-001",
+      "signature": "ET SCAN Nmap Scripting Engine User-Agent Detected",
+      "ground_truth": "false_positive",
+      "baseline_verdict": "false_positive",
+      "baseline_correct": true,
+      "agent_verdict": "false_positive",
+      "agent_correct": true,
+      "agent_verification_passed": true,
+      "agent_verification_issues": []
+    },
+    {
+      "alert_id": "ALERT-002",
+      "signature": "Suspicious PowerShell Encoded Command Execution",
+      "ground_truth": "true_positive",
+      "baseline_verdict": "true_positive",
+      "baseline_correct": true,
+      "agent_verdict": "true_positive",
+      "agent_correct": true,
+      "agent_verification_passed": false,
+      "agent_verification_issues": [
+        "Agent claims a 'known bad' IP but no IP in the gathered context has a known_bad verdict."
+      ]
+    },
+    {
+      "alert_id": "ALERT-003",
+      "signature": "Multiple Failed Logins Followed By Success",
+      "ground_truth": "true_positive",
+      "baseline_verdict": "true_positive",
+      "baseline_correct": true,
+      "agent_verdict": "true_positive",
+      "agent_correct": true,
+      "agent_verification_passed": true,
+      "agent_verification_issues": []
+    },
+    {
+      "alert_id": "ALERT-004",
+      "signature": "New Scheduled Task Created",
+      "ground_truth": "true_positive",
+      "baseline_verdict": "true_positive",
+      "baseline_correct": true,
+      "agent_verdict": "true_positive",
+      "agent_correct": true,
+      "agent_verification_passed": false,
+      "agent_verification_issues": [
+        "Agent claims a 'known bad' IP but no IP in the gathered context has a known_bad verdict."
+      ]
+    },
+    {
+      "alert_id": "ALERT-005",
+      "signature": "ET POLICY Outdated TLS Version Detected",
+      "ground_truth": "false_positive",
+      "baseline_verdict": "false_positive",
+      "baseline_correct": true,
+      "agent_verdict": "false_positive",
+      "agent_correct": true,
+      "agent_verification_passed": true,
+      "agent_verification_issues": []
+    },
+    {
+      "alert_id": "ALERT-006",
+      "signature": "Large Outbound Data Transfer",
+      "ground_truth": "true_positive",
+      "baseline_verdict": "true_positive",
+      "baseline_correct": true,
+      "agent_verdict": "true_positive",
+      "agent_correct": true,
+      "agent_verification_passed": true,
+      "agent_verification_issues": []
+    },
+    {
+      "alert_id": "ALERT-007",
+      "signature": "Office Macro Spawned Child Process",
+      "ground_truth": "true_positive",
+      "baseline_verdict": "true_positive",
+      "baseline_correct": true,
+      "agent_verdict": "true_positive",
+      "agent_correct": true,
+      "agent_verification_passed": false,
+      "agent_verification_issues": [
+        "Agent claims a 'known bad' IP but no IP in the gathered context has a known_bad verdict."
+      ]
+    },
+    {
+      "alert_id": "ALERT-008",
+      "signature": "ET INFO Suspicious User-Agent Curl",
+      "ground_truth": "false_positive",
+      "baseline_verdict": "false_positive",
+      "baseline_correct": true,
+      "agent_verdict": "false_positive",
+      "agent_correct": true,
+      "agent_verification_passed": true,
+      "agent_verification_issues": []
+    },
+    {
+      "alert_id": "ALERT-009",
+      "signature": "Privilege Escalation: New Domain Admin Added",
+      "ground_truth": "true_positive",
+      "baseline_verdict": "true_positive",
+      "baseline_correct": true,
+      "agent_verdict": "true_positive",
+      "agent_correct": true,
+      "agent_verification_passed": true,
+      "agent_verification_issues": []
+    },
+    {
+      "alert_id": "ALERT-010",
+      "signature": "Unusual Process: Ambiguous Admin Tool Usage",
+      "ground_truth": "false_positive",
+      "baseline_verdict": "false_positive",
+      "baseline_correct": true,
+      "agent_verdict": "false_positive",
+      "agent_correct": true,
+      "agent_verification_passed": true,
+      "agent_verification_issues": []
+    }
+  ]
+}

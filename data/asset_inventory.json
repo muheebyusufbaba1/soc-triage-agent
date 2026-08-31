@@ -1,0 +1,12 @@
+{
+  "asset-web-01": {"criticality": "medium", "type": "public web server", "known_scanners": ["internal-vuln-scanner-203.0.113.55"]},
+  "asset-finance-ws-07": {"criticality": "high", "type": "workstation", "department": "Finance"},
+  "asset-vpn-gateway": {"criticality": "high", "type": "network edge device"},
+  "asset-it-admin-ws-02": {"criticality": "high", "type": "workstation", "department": "IT", "change_tickets_open": []},
+  "asset-legacy-printer-svc": {"criticality": "low", "type": "service host", "known_exceptions": ["TLSv1.0 to vendor 203.0.113.90 - approved exception EX-119"]},
+  "asset-hr-db-server": {"criticality": "critical", "type": "database server", "department": "HR", "data_classification": "PII"},
+  "asset-sales-ws-14": {"criticality": "medium", "type": "workstation", "department": "Sales"},
+  "asset-internal-api-gw": {"criticality": "medium", "type": "internal service", "known_scanners": ["internal-monitor-10.10.7.3 (health checks every 30s)"]},
+  "asset-dc-01": {"criticality": "critical", "type": "domain controller"},
+  "asset-it-admin-ws-05": {"criticality": "high", "type": "workstation", "department": "IT"}
+}
